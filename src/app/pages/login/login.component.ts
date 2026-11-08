@@ -19,7 +19,11 @@ export class LoginComponent {
   constructor(
     private authService: AuthService,
     private router: Router
-  ) {}
+  ) {
+    if (this.authService.isAuthenticated()) {
+      this.router.navigate(['/productos']);
+    }
+  }
 
   onSubmit(): void {
     this.error = '';
