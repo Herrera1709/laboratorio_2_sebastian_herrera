@@ -1,0 +1,24 @@
+<section>
+  <h2>Usuarios</h2>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Rol</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of usuarios">
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.rol }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="usuarios.length === 0 && !error">No hay usuarios registrados.</p>
+</section>

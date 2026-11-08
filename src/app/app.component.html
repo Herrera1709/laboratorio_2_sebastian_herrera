@@ -2,6 +2,7 @@
   <div class="links">
     <a routerLink="/productos">Productos</a>
     <a routerLink="/categorias">Categorías</a>
+    <a *ngIf="authService.isAdmin()" routerLink="/usuarios">Usuarios</a>
   </div>
   <div class="user">
     <span>{{ authService.getUsername() }} ({{ authService.getRol() }})</span>
