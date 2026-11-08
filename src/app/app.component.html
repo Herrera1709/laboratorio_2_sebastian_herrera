@@ -1,3 +1,14 @@
+<nav class="navbar" *ngIf="authService.isAuthenticated()">
+  <div class="links">
+    <a routerLink="/productos">Productos</a>
+    <a routerLink="/categorias">Categorías</a>
+  </div>
+  <div class="user">
+    <span>{{ authService.getUsername() }} ({{ authService.getRol() }})</span>
+    <button type="button" (click)="logout()">Salir</button>
+  </div>
+</nav>
+
 <main class="app-shell">
   <router-outlet></router-outlet>
 </main>

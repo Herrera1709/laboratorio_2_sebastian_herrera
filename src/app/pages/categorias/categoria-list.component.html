@@ -1,0 +1,32 @@
+<section>
+  <div class="header">
+    <h2>Categorías</h2>
+    <a *ngIf="esAdmin" routerLink="/categorias/nuevo" class="btn">Nueva categoría</a>
+  </div>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th *ngIf="esAdmin">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of categorias">
+        <td>{{ c.id }}</td>
+        <td>{{ c.nombre }}</td>
+        <td>{{ c.descripcion }}</td>
+        <td *ngIf="esAdmin" class="actions">
+          <a [routerLink]="['/categorias/editar', c.id]">Editar</a>
+          <button type="button" (click)="eliminar(c.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="categorias.length === 0">No hay categorías registradas.</p>
+</section>

@@ -1,0 +1,22 @@
+<section class="form-box">
+  <h2>{{ esEdicion ? 'Editar categoría' : 'Nueva categoría' }}</h2>
+
+  <form (ngSubmit)="onSubmit()">
+    <label>
+      Nombre
+      <input type="text" name="nombre" [(ngModel)]="categoria.nombre" required>
+    </label>
+
+    <label>
+      Descripción
+      <textarea name="descripcion" [(ngModel)]="categoria.descripcion" required></textarea>
+    </label>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <div class="actions">
+      <button type="submit">Guardar</button>
+      <a routerLink="/categorias">Cancelar</a>
+    </div>
+  </form>
+</section>

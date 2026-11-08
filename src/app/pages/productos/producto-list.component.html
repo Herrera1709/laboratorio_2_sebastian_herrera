@@ -1,0 +1,38 @@
+<section>
+  <div class="header">
+    <h2>Productos</h2>
+    <a *ngIf="esAdmin" routerLink="/productos/nuevo" class="btn">Nuevo producto</a>
+  </div>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Categoría</th>
+        <th *ngIf="esAdmin">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of productos">
+        <td>{{ p.id }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.descripcion }}</td>
+        <td>{{ p.precio }}</td>
+        <td>{{ p.cantidadStock }}</td>
+        <td>{{ nombreCategoria(p.categoriaId) }}</td>
+        <td *ngIf="esAdmin" class="actions">
+          <a [routerLink]="['/productos/editar', p.id]">Editar</a>
+          <button type="button" (click)="eliminar(p.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="productos.length === 0">No hay productos registrados.</p>
+</section>
